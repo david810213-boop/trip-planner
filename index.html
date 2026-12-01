@@ -62,9 +62,8 @@
  }
  /* 釜山海邊背景插圖 */
  .bg-deco { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
- .bg-scene { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); width: min(100%, 560px); display: flex; flex-direction: column; }
- .bg-cable { width: 46%; margin-bottom: -24.4%; opacity: .55; }
- .bg-bridge { width: 100%; opacity: .6; }
+ .bg-scene { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); width: min(100%, 560px); }
+ .bg-gulls { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); }
 
 
  .hand-card {
@@ -163,45 +162,50 @@
   summary::-webkit-details-marker { display: none; }
 </style>
 </head>
-<body class="pb-44 pt-3 px-3 sm:px-4 max-w-md mx-auto min-h-screen relative">
+<body class="pb-52 pt-3 px-3 sm:px-4 max-w-md mx-auto min-h-screen relative">
 
  <div id="toast" class="toast-popup"></div>
 
- <!-- 背景插圖：松島纜車＋廣安大橋（裝飾用，不擋點擊） -->
- <div class="bg-deco" aria-hidden="true"><div class="bg-scene">
-   <svg class="bg-cable" viewBox="0 0 240 190" fill="none">
-     <g stroke="#1E3A5F" stroke-linecap="round" stroke-linejoin="round">
-       <path d="M222 6v178M212 184h20M216 14h12M218 30l8 -8M218 22l8 8M218 46l8 -8M218 38l8 8" stroke-width="2.2"/>
-       <path d="M-10 18 L222 70" stroke-width="1.6"/>
-       <path d="M-10 23 L222 75" stroke-width="1" opacity=".6"/>
-       <path d="M60 31.5v9M152 52v9" stroke-width="1.6"/>
-       <rect x="47" y="40" width="26" height="22" rx="6" fill="#E8604C" stroke-width="2"/>
-       <rect x="51" y="44" width="8" height="7" rx="1.5" fill="#FBFEFF" stroke-width="1.2"/>
-       <rect x="61" y="44" width="8" height="7" rx="1.5" fill="#FBFEFF" stroke-width="1.2"/>
-       <path d="M49 56h22" stroke="#BFE7F5" stroke-width="3"/>
-       <rect x="139" y="61" width="26" height="22" rx="6" fill="#1F9E9A" stroke-width="2"/>
-       <rect x="143" y="65" width="8" height="7" rx="1.5" fill="#FBFEFF" stroke-width="1.2"/>
-       <rect x="153" y="65" width="8" height="7" rx="1.5" fill="#FBFEFF" stroke-width="1.2"/>
-       <path d="M141 77h22" stroke="#BFE7F5" stroke-width="3"/>
-       <path d="M96 100q4 -4 8 0q4 -4 8 0M30 88q3 -3 6 0q3 -3 6 0" stroke-width="1.6"/>
+ <!-- 背景插圖：釜山海邊全景（海雲台天際線、釜山塔、甘川洞、松島纜車、廣安大橋、海鷗） -->
+ <div class="bg-deco" aria-hidden="true">
+   <svg class="bg-gulls" viewBox="0 0 400 120" fill="none"><g stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".45"><path d="M40 30q3 -3.5 6 0q3 -3.5 6 0" /><path d="M70 46q2.0999999999999996 -2.4499999999999997 4.199999999999999 0q2.0999999999999996 -2.4499999999999997 4.199999999999999 0" /><path d="M320 22q3 -3.5 6 0q3 -3.5 6 0" /><path d="M350 40q2.0999999999999996 -2.4499999999999997 4.199999999999999 0q2.0999999999999996 -2.4499999999999997 4.199999999999999 0" /><path d="M200 70q1.7999999999999998 -2.1 3.5999999999999996 0q1.7999999999999998 -2.1 3.5999999999999996 0" /></g></svg>
+   <svg class="bg-scene" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax meet" fill="none">
+     <defs><linearGradient id="bgSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6DC"/><stop offset="1" stop-color="#C9EBF3"/></linearGradient></defs>
+     <g fill="#FBFEFF" opacity=".9"><path d="M178 20a9 9 0 0 1 17-4 7 7 0 0 1 11 6h-32a5 5 0 0 1 4-2z"/><path d="M300 52a8 8 0 0 1 15-3 6 6 0 0 1 9 5h-27a4 4 0 0 1 3-2z"/></g>
+     <g stroke="#1E3A5F" stroke-width="1.4" stroke-linejoin="round">
+       <path d="M262 108V60l9-4v52zM275 108V40l7-3 7 3v68zM292 108V24l9-6 9 6v84zM313 108V30l8-5 8 5v78zM332 108V52l9-3v59zM345 108V64h12v44zM360 108V48l8-3 8 3v60zM379 108V70h14v38z" fill="#A9D6EA"/>
+       <path d="M292 108V24l9-6 9 6v84z" fill="#7FB8D9"/><path d="M313 108V30l8-5 8 5v78z" fill="#5B8DB8"/>
      </g>
-   </svg>
-   <svg class="bg-bridge" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax meet" fill="none">
-     <g fill="#CFE8F1"><rect x="300" y="44" width="10" height="34" rx="2"/><rect x="314" y="34" width="12" height="44" rx="2"/><rect x="330" y="50" width="9" height="28" rx="2"/><rect x="343" y="40" width="11" height="38" rx="2"/><path d="M0 78 Q40 52 80 70 Q100 60 120 78Z"/></g>
-     <path d="M0 96 Q25 90 50 96 T100 96 T150 96 T200 96 T250 96 T300 96 T350 96 T400 96 V120 H0Z" fill="#BFE3EE"/>
-     <path d="M0 106 Q25 100 50 106 T100 106 T150 106 T200 106 T250 106 T300 106 T350 106 T400 106" stroke="#FBFEFF" stroke-width="1.6"/>
-     <g stroke="#1E3A5F" stroke-linecap="round" stroke-linejoin="round">
-       <path d="M150.0 41.6V74 M160.0 51.1V74 M170.0 58.5V74 M180.0 63.8V74 M190.0 66.9V74 M200.0 68.0V74 M210.0 66.9V74 M220.0 63.8V74 M230.0 58.5V74 M240.0 51.1V74 M250.0 41.6V74 M42.8 71.1V74 M65.8 66.4V74 M87.0 60.0V74 M106.4 51.8V74 M124.1 41.8V74 M275.9 41.8V74 M293.6 51.8V74 M313.0 60.0V74 M334.2 66.4V74 M357.2 71.1V74" stroke-width=".9" opacity=".7"/>
-       <path d="M18 74 Q95 68 140 30 Q200 106 260 30 Q305 68 382 74" stroke-width="1.8"/>
-       <path d="M136 26v68M144 26v68M256 26v68M264 26v68" stroke-width="2.4"/>
-       <path d="M136 30h8M136 50h8M136 66h8M256 30h8M256 50h8M256 66h8" stroke-width="1.8"/>
-       <rect x="4" y="72" width="392" height="4" rx="1.5" fill="#FBFEFF" stroke-width="1.8"/>
-       <rect x="4" y="80" width="392" height="3" rx="1.5" fill="#FBFEFF" stroke-width="1.6"/>
-       <path d="M40 83v13M90 83v13M200 83v13M310 83v13M360 83v13" stroke-width="2"/>
+     <path d="M301 30v74M321 34v70M281 46v58M368 54v50" stroke="#FBFEFF" stroke-width="1.2" stroke-dasharray="2 3" opacity=".8"/>
+     <path d="M-4 112Q20 64 62 70Q84 74 96 112Z" fill="#9ED8C8" stroke="#1E3A5F" stroke-width="1.4" stroke-linejoin="round"/>
+     <g stroke="#1E3A5F" stroke-width="1.4" stroke-linejoin="round">
+       <path d="M66 72V48" stroke-width="3.2" stroke-linecap="round"/>
+       <path d="M59.5 49h13l-2.4 5.5h-8.2z" fill="#FBFEFF"/><path d="M62 42h8v7h-8z" fill="#E8604C"/><path d="M66 42v-7" stroke-linecap="round"/>
+       <path d="M30 82l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M38 82l3.5 -3 3.5 3v7h-7z" fill="#FFB4A8"/><path d="M46 82l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M54 82l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M62 82l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M18 90l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M26 90l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M34 90l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M42 90l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M50 90l3.5 -3 3.5 3v7h-7z" fill="#FFB4A8"/><path d="M58 90l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M66 90l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M74 90l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M14 98l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M22 98l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M30 98l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M38 98l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M46 98l3.5 -3 3.5 3v7h-7z" fill="#FFB4A8"/><path d="M54 98l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M62 98l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M70 98l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M78 98l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/>
      </g>
-     <g fill="#F2B95E"><circle cx="14" cy="79" r="1.3"/><circle cx="28" cy="79" r="1.3"/><circle cx="42" cy="79" r="1.3"/><circle cx="56" cy="79" r="1.3"/><circle cx="70" cy="79" r="1.3"/><circle cx="84" cy="79" r="1.3"/><circle cx="98" cy="79" r="1.3"/><circle cx="112" cy="79" r="1.3"/><circle cx="126" cy="79" r="1.3"/><circle cx="140" cy="79" r="1.3"/><circle cx="154" cy="79" r="1.3"/><circle cx="168" cy="79" r="1.3"/><circle cx="182" cy="79" r="1.3"/><circle cx="196" cy="79" r="1.3"/><circle cx="210" cy="79" r="1.3"/><circle cx="224" cy="79" r="1.3"/><circle cx="238" cy="79" r="1.3"/><circle cx="252" cy="79" r="1.3"/><circle cx="266" cy="79" r="1.3"/><circle cx="280" cy="79" r="1.3"/><circle cx="294" cy="79" r="1.3"/><circle cx="308" cy="79" r="1.3"/><circle cx="322" cy="79" r="1.3"/><circle cx="336" cy="79" r="1.3"/><circle cx="350" cy="79" r="1.3"/><circle cx="364" cy="79" r="1.3"/><circle cx="378" cy="79" r="1.3"/></g>
+     <path d="M-6 8L94 32" stroke="#1E3A5F" stroke-width="1.4"/>
+     <path d="M94 30v66M88 31h12M90 42l8 8M90 50l8 -8M90 62l8 8M90 70l8 -8" stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round"/>
+     <g stroke="#1E3A5F" stroke-width="1.5" stroke-linejoin="round">
+       <path d="M14 12.8v6M50 21.4v6"/>
+       <rect x="6" y="18.8" width="17" height="15" rx="4.5" fill="#E8604C"/><rect x="9" y="21.8" width="5" height="4.5" rx="1" fill="#BFE7F5"/><rect x="15.5" y="21.8" width="5" height="4.5" rx="1" fill="#BFE7F5"/>
+       <rect x="42" y="27.4" width="17" height="15" rx="4.5" fill="#F2B95E"/><rect x="45" y="30.4" width="5" height="4.5" rx="1" fill="#BFE7F5"/><rect x="51.5" y="30.4" width="5" height="4.5" rx="1" fill="#BFE7F5"/>
+     </g>
+     <rect x="-10" y="116" width="420" height="60" fill="url(#bgSea)"/>
+     <path d="M0 122q12 -4 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#FBFEFF" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M10 140q10 -3.5 20 0M90 150q10 -3.5 20 0M180 138q10 -3.5 20 0M260 152q10 -3.5 20 0M340 142q10 -3.5 20 0" stroke="#FBFEFF" stroke-width="1.6" stroke-linecap="round"/>
+     <g stroke="#1E3A5F" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M150.0 73.9V108 M160.0 83.7V108 M170.0 91.2V108 M180.0 96.7V108 M190.0 99.9V108 M200.0 101.0V108 M210.0 99.9V108 M220.0 96.7V108 M230.0 91.2V108 M240.0 83.7V108 M250.0 73.9V108 M39.2 105.1V108 M62.7 100.2V108 M84.5 93.5V108 M104.7 84.9V108 M123.2 74.4V108 M276.8 74.4V108 M295.3 84.9V108 M315.5 93.5V108 M337.3 100.2V108 M360.8 105.1V108" stroke-width=".9" opacity=".75"/>
+       <path d="M14 108 Q92 102 140 62 Q200 140 260 62 Q308 102 386 108" stroke-width="1.8"/>
+       <path d="M135 56v70M145 56v70M255 56v70M265 56v70" stroke-width="2.6"/>
+       <path d="M135 62h10M135 82h10M135 98h10M255 62h10M255 82h10M255 98h10" stroke-width="1.8"/>
+       <rect x="2" y="106" width="396" height="4.5" rx="1.6" fill="#FBFEFF" stroke-width="1.6"/>
+       <rect x="2" y="113.5" width="396" height="3.4" rx="1.4" fill="#FBFEFF" stroke-width="1.5"/>
+       <path d="M40 117v14M90 117v14M200 117v14M310 117v14M360 117v14" stroke-width="2"/>
+     </g>
+     <g fill="#F2B95E"><circle cx="12" cy="111" r="1.3"/><circle cx="25" cy="111" r="1.3"/><circle cx="38" cy="111" r="1.3"/><circle cx="51" cy="111" r="1.3"/><circle cx="64" cy="111" r="1.3"/><circle cx="77" cy="111" r="1.3"/><circle cx="90" cy="111" r="1.3"/><circle cx="103" cy="111" r="1.3"/><circle cx="116" cy="111" r="1.3"/><circle cx="129" cy="111" r="1.3"/><circle cx="142" cy="111" r="1.3"/><circle cx="155" cy="111" r="1.3"/><circle cx="168" cy="111" r="1.3"/><circle cx="181" cy="111" r="1.3"/><circle cx="194" cy="111" r="1.3"/><circle cx="207" cy="111" r="1.3"/><circle cx="220" cy="111" r="1.3"/><circle cx="233" cy="111" r="1.3"/><circle cx="246" cy="111" r="1.3"/><circle cx="259" cy="111" r="1.3"/><circle cx="272" cy="111" r="1.3"/><circle cx="285" cy="111" r="1.3"/><circle cx="298" cy="111" r="1.3"/><circle cx="311" cy="111" r="1.3"/><circle cx="324" cy="111" r="1.3"/><circle cx="337" cy="111" r="1.3"/><circle cx="350" cy="111" r="1.3"/><circle cx="363" cy="111" r="1.3"/><circle cx="376" cy="111" r="1.3"/><circle cx="389" cy="111" r="1.3"/></g>
+     <g stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M170 40q3 -3.5 6 0q3 -3.5 6 0" /><path d="M228 30q2.4000000000000004 -2.8000000000000003 4.800000000000001 0q2.4000000000000004 -2.8000000000000003 4.800000000000001 0" /><path d="M196 52q1.7999999999999998 -2.1 3.5999999999999996 0q1.7999999999999998 -2.1 3.5999999999999996 0" /></g>
    </svg>
- </div></div>
+ </div>
 
  <!-- 手繪圖示 -->
  <svg class="hidden">
@@ -255,17 +259,104 @@
        <path d="M20 3c-4.4 0-8 3.4-8 7.6C12 16 20 23 20 23s8-7 8-12.4C28 6.4 24.4 3 20 3z" fill="#E8604C" stroke="#1E3A5F" stroke-width="2.2" stroke-linejoin="round"/>
        <circle cx="20" cy="10.5" r="3" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/>
      </symbol>
-     <symbol id="sk-temple" viewBox="0 0 40 40">
-       <path d="M3 8 Q20 4 37 8 L37 12 Q20 8 3 12 Z" fill="#E8604C" stroke="#1E3A5F" stroke-width="2"/>
-       <rect x="6" y="12" width="28" height="3" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.5"/>
-       <rect x="9" y="15" width="4" height="21" fill="#E8604C" stroke="#1E3A5F" stroke-width="2"/>
-       <rect x="27" y="15" width="4" height="21" fill="#E8604C" stroke="#1E3A5F" stroke-width="2"/>
-       <rect x="18" y="12" width="4" height="7" fill="#1E3A5F"/>
-     </symbol>
      <symbol id="sk-nature" viewBox="0 0 40 40">
-       <path d="M3 34 L13 14 L27 14 L37 34 Z" fill="#1F9E9A" stroke="#1E3A5F" stroke-width="2"/>
-       <path d="M13 14 L27 14 L24 18 L16 18 Z" fill="#4F7391" stroke="#1E3A5F" stroke-width="1.5"/>
-       <path d="M16 11 C15 6, 13 4, 11 2 M20 11 C20 5, 20 3, 20 1 M24 11 C25 6, 27 4, 29 2" stroke="#E8604C" stroke-width="2" fill="none" stroke-linecap="round"/>
+       <path d="M2 36q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
+       <path d="M3 33V20l5-4 4 3 5-6 6 5v15z" fill="#9ED8C8" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M6 25l3 3M12 22l2 4M17 19l2 4" stroke="#157572" stroke-width="1.4" stroke-linecap="round"/>
+       <path d="M27 33l1.5-17h5L35 33z" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M27.7 25h6.6" stroke="#E8604C" stroke-width="3"/>
+       <rect x="27.5" y="11" width="7" height="5" rx="1" fill="#F2B95E" stroke="#1E3A5F" stroke-width="1.8"/>
+       <path d="M31 11V8M26 9l-3-1.5M36 9l3-1.5" stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-gukbap" viewBox="0 0 40 40">
+       <path d="M14 9c-1.4-2 1.4-3.4 0-5.4M20 9c-1.4-2 1.4-3.4 0-5.4M26 9c-1.4-2 1.4-3.4 0-5.4" stroke="#E8604C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+       <path d="M3.5 17h3M33.5 17h3" stroke="#1E3A5F" stroke-width="3" stroke-linecap="round"/>
+       <path d="M5 16h30l-2.6 15.5c-.3 1.7-1.8 2.9-3.5 2.9H11.1c-1.7 0-3.2-1.2-3.5-2.9z" fill="#3B4A5C" stroke="#1E3A5F" stroke-width="2.2" stroke-linejoin="round"/>
+       <path d="M9 22h22" stroke="#5C6E82" stroke-width="1.6" stroke-linecap="round"/>
+       <ellipse cx="20" cy="16" rx="15" ry="3.6" fill="#F6EBD2" stroke="#1E3A5F" stroke-width="2"/>
+       <ellipse cx="14" cy="15.6" rx="3.6" ry="1.7" fill="#F4C7B8" stroke="#1E3A5F" stroke-width="1.1"/>
+       <ellipse cx="22" cy="16.6" rx="3.6" ry="1.6" fill="#F4C7B8" stroke="#1E3A5F" stroke-width="1.1"/>
+       <circle cx="27.5" cy="15.2" r="1" fill="#1F9E9A"/><circle cx="18" cy="14.4" r="1" fill="#1F9E9A"/><circle cx="29.5" cy="17" r=".9" fill="#1F9E9A"/>
+       <path d="M12 37h16" stroke="#1E3A5F" stroke-width="2.4" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-fish" viewBox="0 0 40 40">
+       <path d="M4 20c5-8 15-10 24-4l7-6-1.5 10 1.5 10-7-6c-9 6-19 4-24-4z" fill="#7FB8D9" stroke="#1E3A5F" stroke-width="2.2" stroke-linejoin="round"/>
+       <path d="M4 20c5 5 13 6 20 3" fill="#BFE7F5" stroke="none"/>
+       <path d="M12 14.5q3 5.5 0 11" stroke="#1E3A5F" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+       <path d="M17 17q1.5 1.5 0 3M21 16q1.5 1.5 0 3M21 21q1.5 1.5 0 3M25 18.5q1.5 1.5 0 3" stroke="#FBFEFF" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+       <circle cx="8.6" cy="18.4" r="1.6" fill="#1E3A5F"/>
+       <path d="M4 34q4-3 8 0t8 0 8 0 8 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-eomuk" viewBox="0 0 40 40">
+       <path d="M6 37L34 5" stroke="#B8742F" stroke-width="2.4" stroke-linecap="round"/>
+       <rect x="8.0" y="22.5" width="15" height="7.2" rx="3.4" transform="rotate(25 15.5 26.1)" fill="#F2C88A" stroke="#1E3A5F" stroke-width="1.9"/>
+       <rect x="11.7" y="18.4" width="15" height="7.2" rx="3.4" transform="rotate(57 19.2 22.0)" fill="#F2C88A" stroke="#1E3A5F" stroke-width="1.9"/>
+       <rect x="15.3" y="14.2" width="15" height="7.2" rx="3.4" transform="rotate(25 22.8 17.8)" fill="#F2C88A" stroke="#1E3A5F" stroke-width="1.9"/>
+       <rect x="18.9" y="10.0" width="15" height="7.2" rx="3.4" transform="rotate(57 26.4 13.6)" fill="#F2C88A" stroke="#1E3A5F" stroke-width="1.9"/>
+       <path d="M4 37h10" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-hotteok" viewBox="0 0 40 40">
+       <path d="M8 22h24l-3 14H11z" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="2.1" stroke-linejoin="round"/>
+       <path d="M9.4 28.5h21.2" stroke="#E8604C" stroke-width="2.4"/>
+       <ellipse cx="20" cy="20" rx="13" ry="7.5" fill="#E9A85C" stroke="#1E3A5F" stroke-width="2.2"/>
+       <path d="M12 19.5q8 5 16 0" stroke="#1E3A5F" stroke-width="1.6" fill="#8C4A1F" stroke-linejoin="round"/>
+       <circle cx="15" cy="16" r=".9" fill="#1E3A5F"/><circle cx="19.5" cy="14.8" r=".9" fill="#1E3A5F"/><circle cx="24.5" cy="15.6" r=".9" fill="#1E3A5F"/><circle cx="17" cy="20.6" r=".8" fill="#F2C88A"/><circle cx="22.5" cy="21" r=".8" fill="#F2C88A"/>
+       <path d="M14 8c-1.3-1.8 1.3-3 0-4.8M20 9c-1.3-1.8 1.3-3 0-4.8M26 8c-1.3-1.8 1.3-3 0-4.8" stroke="#E8604C" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-capsule" viewBox="0 0 40 40">
+       <path d="M2 27h36" stroke="#1E3A5F" stroke-width="2.4" stroke-linecap="round"/>
+       <path d="M9 27v6M31 27v6" stroke="#1E3A5F" stroke-width="2.4"/>
+       <rect x="9" y="9" width="22" height="16" rx="7" fill="#F2B95E" stroke="#1E3A5F" stroke-width="2.2"/>
+       <path d="M9.4 18.5h21.2" stroke="#E8604C" stroke-width="3"/>
+       <rect x="13" y="12" width="14" height="5" rx="2" fill="#BFE7F5" stroke="#1E3A5F" stroke-width="1.5"/>
+       <circle cx="15" cy="25.6" r="1.8" fill="#1E3A5F"/><circle cx="25" cy="25.6" r="1.8" fill="#1E3A5F"/>
+       <path d="M2 37q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-temple" viewBox="0 0 40 40">
+       <path d="M2 35q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
+       <rect x="6" y="27" width="28" height="4.5" rx="1" fill="#E3EDF2" stroke="#1E3A5F" stroke-width="1.8"/>
+       <rect x="10" y="16" width="20" height="11" fill="#F6EBD2" stroke="#1E3A5F" stroke-width="1.8"/>
+       <rect x="10" y="16" width="3.6" height="11" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.6"/>
+       <rect x="26.4" y="16" width="3.6" height="11" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.6"/>
+       <rect x="17.5" y="20" width="5" height="7" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.5"/>
+       <path d="M2.5 15.5Q7 15 9.5 11H30.5Q33 15 37.5 15.5Q37 17.5 34 17.5H6Q3 17.5 2.5 15.5Z" fill="#1F9E9A" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M12 11Q20 5.5 28 11Z" fill="#157572" stroke="#1E3A5F" stroke-width="1.8" stroke-linejoin="round"/>
+       <path d="M8 16.2h24" stroke="#F2B95E" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+     </symbol>
+     <symbol id="sk-gamcheon" viewBox="0 0 40 40">
+       <path d="M2 36Q12 14 38 18V37H2z" fill="#9ED8C8" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+       <g stroke="#1E3A5F" stroke-width="1.5" stroke-linejoin="round">
+         <path d="M20 13l4-3 4 3v6h-8z" fill="#E8604C"/><path d="M29 14l4-3 4 3v6h-8z" fill="#7FB8D9"/>
+         <path d="M7 22l4-3 4 3v6H7z" fill="#F2B95E"/><path d="M16 21l4-3 4 3v6h-8z" fill="#FFB4A8"/><path d="M25 21l4-3 4 3v6h-8z" fill="#5CC5C0"/>
+         <path d="M4 30l4-3 4 3v6H4z" fill="#7FB8D9"/><path d="M13 30l4-3 4 3v6h-8z" fill="#E8604C"/><path d="M22 30l4-3 4 3v6h-8z" fill="#F2B95E"/><path d="M31 30l3-2.5 3 2.5v6h-6z" fill="#FFB4A8"/>
+       </g>
+       <g fill="#1E3A5F"><rect x="23" y="15" width="2" height="2"/><rect x="10" y="24" width="2" height="2"/><rect x="28" y="23" width="2" height="2"/><rect x="16" y="32" width="2" height="2"/></g>
+     </symbol>
+     <symbol id="sk-bridge" viewBox="0 0 40 40">
+       <path d="M2 36q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
+       <path d="M2 25Q8 23 12 9Q20 34 28 9Q32 23 38 25" stroke="#1E3A5F" stroke-width="1.8" fill="none"/>
+       <path d="M16 19.5V25M20 21.2V25M24 19.5V25" stroke="#1E3A5F" stroke-width="1"/>
+       <path d="M12 8v24M28 8v24" stroke="#1E3A5F" stroke-width="2.8" stroke-linecap="round"/>
+       <rect x="1.5" y="25" width="37" height="3.6" rx="1.4" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.8"/>
+       <g fill="#F2B95E"><circle cx="6" cy="26.8" r=".9"/><circle cx="16" cy="26.8" r=".9"/><circle cx="24" cy="26.8" r=".9"/><circle cx="34" cy="26.8" r=".9"/></g>
+     </symbol>
+     <symbol id="sk-cablecar" viewBox="0 0 40 40">
+       <path d="M1 8L39 2" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round"/>
+       <path d="M20 5v7" stroke="#1E3A5F" stroke-width="2"/>
+       <path d="M16 6.4l8-1.3" stroke="#1E3A5F" stroke-width="2.6" stroke-linecap="round"/>
+       <rect x="9" y="12" width="22" height="19" rx="6" fill="#E8604C" stroke="#1E3A5F" stroke-width="2.2"/>
+       <rect x="12.5" y="15.5" width="6.5" height="6" rx="1.5" fill="#BFE7F5" stroke="#1E3A5F" stroke-width="1.4"/>
+       <rect x="21" y="15.5" width="6.5" height="6" rx="1.5" fill="#BFE7F5" stroke="#1E3A5F" stroke-width="1.4"/>
+       <path d="M10.5 26.5h19" stroke="#BFE7F5" stroke-width="3"/>
+       <path d="M2 37q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
+     </symbol>
+     <symbol id="sk-skyline" viewBox="0 0 40 40">
+       <g stroke="#1E3A5F" stroke-width="1.8" stroke-linejoin="round">
+         <path d="M6 33V16l4-2v19z" fill="#A9D6EA"/><path d="M12 33V5l4.5 2.5V33z" fill="#5B8DB8"/><path d="M18 33V9l4 2v22z" fill="#7FB8D9"/><path d="M24 33V3l4.5 3V33z" fill="#5B8DB8"/><path d="M30 33V13l4 1.5V33z" fill="#A9D6EA"/>
+       </g>
+       <path d="M14 11v19M26.3 9v21M20 14v16" stroke="#FBFEFF" stroke-width="1" stroke-dasharray="1.6 2"/>
+       <path d="M2 33h36" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"/>
+       <path d="M2 37.5q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
      </symbol>
      <symbol id="sk-car" viewBox="0 0 40 40">
        <rect x="3" y="10" width="34" height="18" rx="6" fill="#1F9E9A" stroke="#1E3A5F" stroke-width="2.2"/>
@@ -344,7 +435,7 @@
    <!-- 歡迎頁（還沒加入旅程） -->
    <section id="welcome" class="space-y-3 hidden">
      <div class="hand-card p-5 bg-paperCard text-center space-y-3">
-       <div class="flex justify-center gap-2"><svg class="w-12 h-12"><use href="#sk-logo"/></svg><svg class="w-12 h-12"><use href="#sk-food"/></svg><svg class="w-12 h-12"><use href="#sk-shop"/></svg></div>
+       <div class="flex justify-center gap-2"><svg class="w-12 h-12"><use href="#sk-logo"/></svg><svg class="w-12 h-12"><use href="#sk-cablecar"/></svg><svg class="w-12 h-12"><use href="#sk-gukbap"/></svg><svg class="w-12 h-12"><use href="#sk-hotteok"/></svg></div>
        <h2 class="text-base font-black text-ink">一起排行程、一起記帳</h2>
        <p class="text-xs text-capybara font-bold leading-relaxed">建立旅程後把連結傳給旅伴，<br>行程、記帳分帳、口袋清單、留言全團即時同步。</p>
        <button onclick="openCreateTrip()" class="w-full hand-pill py-2.5 bg-akaushi text-white font-black text-sm"><i class="fa-solid fa-plus"></i> 建立新旅程</button>
@@ -844,10 +935,13 @@
    const ROOM_KEY = 'tp_room';
    const MAX_QR_CHARS = 900000;
    const SPOT_ICONS = {
-     '#sk-spot': '📍 景點', '#sk-temple': '⛩️ 寺廟・神社', '#sk-nature': '⛰️ 自然景觀', '#sk-food': '🍜 美食',
-     '#sk-cafe': '☕ 咖啡甜點', '#sk-bar': '🍸 酒吧', '#sk-shop': '🛍️ 購物', '#sk-car': '🚐 交通', '#sk-plane': '✈️ 機場', '#sk-hotel': '🏨 住宿'
+     '#sk-spot': '景點', '#sk-temple': '寺廟', '#sk-nature': '自然景觀', '#sk-bridge': '大橋・海景', '#sk-skyline': '高樓・展望台',
+     '#sk-gamcheon': '彩色村落', '#sk-cablecar': '纜車', '#sk-capsule': '觀光列車', '#sk-food': '美食', '#sk-gukbap': '湯飯・鍋物',
+     '#sk-fish': '海鮮・市場', '#sk-eomuk': '小吃・夜市', '#sk-hotteok': '甜點小吃', '#sk-cafe': '咖啡甜點', '#sk-bar': '酒吧',
+     '#sk-shop': '購物', '#sk-car': '交通', '#sk-plane': '機場', '#sk-hotel': '住宿'
    };
    const CAT_ICON = { food: '#sk-food', cafe: '#sk-cafe', spot: '#sk-spot', shop: '#sk-shop' };
+   const recIcon = i => (i.icon && SPOT_ICONS['#sk-' + i.icon]) ? '#sk-' + i.icon : (CAT_ICON[i.cat] || '#sk-spot');
    const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 
    // ===== 狀態 =====
@@ -1533,7 +1627,7 @@
        const q = i.local || i.name;
        return `
          <div class="hand-card p-3 bg-paperCard flex gap-2.5 items-start">
-           <div class="w-12 h-12 rounded-2xl border-2 border-handBorder bg-paper flex items-center justify-center flex-shrink-0"><svg class="w-10 h-10"><use href="${CAT_ICON[i.cat] || '#sk-spot'}"/></svg></div>
+           <div class="w-12 h-12 rounded-2xl border-2 border-handBorder bg-paper flex items-center justify-center flex-shrink-0"><svg class="w-10 h-10"><use href="${recIcon(i)}"/></svg></div>
            <div class="space-y-1 flex-1 min-w-0">
              <div class="flex items-center gap-1.5 flex-wrap">
                <h3 class="text-xs font-black text-ink">${esc(i.name)}</h3>
@@ -1558,7 +1652,7 @@
    function planFromPocket(id) {
      const i = pocketItems().find(x => x.id === id);
      if (!i) return;
-     openSpotModal(null, { name: i.name, tag: REC_CATS[i.cat]?.label || '', desc: i.desc || '', addr: i.local || '', reserveUrl: safeUrl(i.url), svg: CAT_ICON[i.cat] || '#sk-spot' });
+     openSpotModal(null, { name: i.name, tag: REC_CATS[i.cat]?.label || '', desc: i.desc || '', addr: i.local || '', reserveUrl: safeUrl(i.url), svg: recIcon(i) });
    }
 
    function openPocketModal() {
