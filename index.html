@@ -6,6 +6,8 @@
  <title>旅行共用 App</title>
  <meta name="theme-color" content="#EEF7FB">
  <meta name="apple-mobile-web-app-capable" content="yes">
+ <link rel="icon" type="image/svg+xml" href="icon.svg">
+ <link rel="apple-touch-icon" href="icon-180.png">
  
  <!-- Tailwind CSS -->
  <script src="https://cdn.tailwindcss.com"></script>
@@ -27,13 +29,13 @@
          paperCard: '#FBFEFF',
          handBorder: '#1E3A5F',
          matcha: {
-           DEFAULT: '#1F9E9A',
+           DEFAULT: '#178480',
            light: '#5CC5C0',
            bg: '#E1F5F3',
            dark: '#157572'
          },
          akaushi: {
-           DEFAULT: '#E8604C',
+           DEFAULT: '#CF4C3A',
            dark: '#C4473A',
            light: '#FFB4A8'
          },
@@ -204,6 +206,17 @@
  <!-- 手繪圖示 -->
  <svg class="hidden">
    <defs>
+     <symbol id="sk-logo" viewBox="0 0 48 48">
+       <rect x="2" y="2" width="44" height="44" rx="13" fill="#DDF1FA"/>
+       <circle cx="13" cy="13" r="5.5" fill="#F2B95E" stroke="#1E3A5F" stroke-width="1.6"/>
+       <path d="M2 34 Q8 30 14 34 T26 34 T38 34 Q42 36 46 33 A13 13 0 0 1 33 46 H15 A13 13 0 0 1 2 33 Z" fill="#1F9E9A" stroke="#1E3A5F" stroke-width="1.6" stroke-linejoin="round"/>
+       <path d="M6 41 Q10 38 14 41 T26 41 T38 41 Q40 42 42 41" stroke="#BFE7F5" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+       <path d="M4 29 Q6 25 10 25.5" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="2.2 2.4" fill="none" stroke-linecap="round"/>
+       <path d="M10 24 L40 11 L22 28 Z" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M22 28 L40 11 L31 35 Z" fill="#E8604C" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+       <path d="M22 28 L23.5 34 L27 31" fill="#C4473A" stroke="#1E3A5F" stroke-width="1.6" stroke-linejoin="round"/>
+       <rect x="2" y="2" width="44" height="44" rx="13" fill="none" stroke="#1E3A5F" stroke-width="2.6"/>
+     </symbol>
      <symbol id="sk-plane" viewBox="0 0 40 40">
        <path d="M4 22 L16 17 L28 27 L32 25 L24 15 L34 11 L32 7 L20 13 L10 9 L8 11 L14 15 Z" fill="#E8604C" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
      </symbol>
@@ -307,7 +320,7 @@
  <header class="mb-3 text-center">
    <div class="hand-card p-3 bg-[#FBFEFF] flex items-center justify-between">
      <div class="flex items-center gap-2.5 min-w-0">
-       <div id="headerFlag" class="w-10 h-10 flex-shrink-0 border-2 border-handBorder rounded-2xl bg-matcha/20 flex items-center justify-center text-xl"><svg class="w-8 h-8"><use href="#sk-plane"/></svg></div>
+       <div class="relative w-11 h-11 flex-shrink-0"><svg class="w-11 h-11"><use href="#sk-logo"/></svg><span id="headerFlag" class="absolute -bottom-1 -right-1 text-sm leading-none"></span></div>
        <div class="text-left min-w-0">
          <h1 id="tripTitle" class="text-lg font-black text-ink tracking-tight truncate">旅行共用 App</h1>
          <div class="flex items-center gap-1.5 text-[11px] font-bold text-capybara whitespace-nowrap">
@@ -331,7 +344,7 @@
    <!-- 歡迎頁（還沒加入旅程） -->
    <section id="welcome" class="space-y-3 hidden">
      <div class="hand-card p-5 bg-paperCard text-center space-y-3">
-       <div class="flex justify-center gap-2"><svg class="w-12 h-12"><use href="#sk-plane"/></svg><svg class="w-12 h-12"><use href="#sk-food"/></svg><svg class="w-12 h-12"><use href="#sk-shop"/></svg></div>
+       <div class="flex justify-center gap-2"><svg class="w-12 h-12"><use href="#sk-logo"/></svg><svg class="w-12 h-12"><use href="#sk-food"/></svg><svg class="w-12 h-12"><use href="#sk-shop"/></svg></div>
        <h2 class="text-base font-black text-ink">一起排行程、一起記帳</h2>
        <p class="text-xs text-capybara font-bold leading-relaxed">建立旅程後把連結傳給旅伴，<br>行程、記帳分帳、口袋清單、留言全團即時同步。</p>
        <button onclick="openCreateTrip()" class="w-full hand-pill py-2.5 bg-akaushi text-white font-black text-sm"><i class="fa-solid fa-plus"></i> 建立新旅程</button>
@@ -1158,7 +1171,7 @@
      $('tripTitle').textContent = t?.title || (has ? '載入中…' : '旅行共用 App');
      document.title = t?.title ? `${t.title}｜旅行共用 App` : '旅行共用 App';
      const flag = pack()?.flag;
-     $('headerFlag').innerHTML = flag ? `<span>${esc(flag)}</span>` : '<svg class="w-8 h-8"><use href="#sk-plane"/></svg>';
+     $('headerFlag').textContent = flag || '';
      $('vaultSub').textContent = `護照資料與${pack()?.qrLabel || 'QR・證件截圖'}，離線也看得到`;
      $('qrFileLabel').textContent = `${pack()?.qrLabel || 'QR・證件截圖'}：`;
      setSyncStatus();
