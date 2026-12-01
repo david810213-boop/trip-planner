@@ -60,6 +60,16 @@
    background-size: 18px 18px, 100% 100%;
    background-attachment: fixed;
  }
+
+ /* 分頁主題橫幅 */
+ .tab-banner { height: 64px; border: 2.5px solid #1E3A5F; border-radius: 20px; overflow: hidden; box-shadow: 3px 3.5px 0 #1E3A5F; }
+ .tab-banner svg { display: block; width: 100%; height: 100%; }
+ /* 行程：膠囊列車進度軌道 */
+ .capsule-track { position: relative; height: 34px; margin: 0 14px; }
+ .capsule-rail { position: absolute; left: -14px; right: -14px; bottom: 2px; height: 8px; border: 2px solid #1E3A5F; border-radius: 9999px; background: repeating-linear-gradient(90deg, #EEF7FB 0 8px, #C5DDE8 8px 10px); overflow: hidden; }
+ .capsule-fill { height: 100%; background: #178480; transition: width .3s ease; }
+ .capsule-train { position: absolute; bottom: 4px; width: 38px; height: 29px; transform: translateX(-50%); transition: left .35s ease; }
+ @media (prefers-reduced-motion: reduce) { .capsule-fill, .capsule-train { transition: none; } }
  /* 釜山海邊背景插圖 */
  .bg-deco { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
  .bg-scene { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); width: min(100%, 560px); }
@@ -166,30 +176,17 @@
 
  <div id="toast" class="toast-popup"></div>
 
- <!-- 背景插圖：釜山海邊全景（海雲台天際線、釜山塔、甘川洞、松島纜車、廣安大橋、海鷗） -->
+ <!-- 背景插圖：海雲台天際線＋廣安大橋＋海 -->
  <div class="bg-deco" aria-hidden="true">
    <svg class="bg-gulls" viewBox="0 0 400 120" fill="none"><g stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".45"><path d="M40 30q3 -3.5 6 0q3 -3.5 6 0" /><path d="M70 46q2.0999999999999996 -2.4499999999999997 4.199999999999999 0q2.0999999999999996 -2.4499999999999997 4.199999999999999 0" /><path d="M320 22q3 -3.5 6 0q3 -3.5 6 0" /><path d="M350 40q2.0999999999999996 -2.4499999999999997 4.199999999999999 0q2.0999999999999996 -2.4499999999999997 4.199999999999999 0" /><path d="M200 70q1.7999999999999998 -2.1 3.5999999999999996 0q1.7999999999999998 -2.1 3.5999999999999996 0" /></g></svg>
    <svg class="bg-scene" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax meet" fill="none">
      <defs><linearGradient id="bgSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6DC"/><stop offset="1" stop-color="#C9EBF3"/></linearGradient></defs>
-     <g fill="#FBFEFF" opacity=".9"><path d="M178 20a9 9 0 0 1 17-4 7 7 0 0 1 11 6h-32a5 5 0 0 1 4-2z"/><path d="M300 52a8 8 0 0 1 15-3 6 6 0 0 1 9 5h-27a4 4 0 0 1 3-2z"/></g>
+     <g fill="#FBFEFF" opacity=".9"><path d="M38 40a9 9 0 0 1 17-4 7 7 0 0 1 11 6h-32a5 5 0 0 1 4-2z"/><path d="M168 22a9 9 0 0 1 17-4 7 7 0 0 1 11 6h-32a5 5 0 0 1 4-2z"/><path d="M300 52a8 8 0 0 1 15-3 6 6 0 0 1 9 5h-27a4 4 0 0 1 3-2z"/></g>
      <g stroke="#1E3A5F" stroke-width="1.4" stroke-linejoin="round">
        <path d="M262 108V60l9-4v52zM275 108V40l7-3 7 3v68zM292 108V24l9-6 9 6v84zM313 108V30l8-5 8 5v78zM332 108V52l9-3v59zM345 108V64h12v44zM360 108V48l8-3 8 3v60zM379 108V70h14v38z" fill="#A9D6EA"/>
        <path d="M292 108V24l9-6 9 6v84z" fill="#7FB8D9"/><path d="M313 108V30l8-5 8 5v78z" fill="#5B8DB8"/>
      </g>
      <path d="M301 30v74M321 34v70M281 46v58M368 54v50" stroke="#FBFEFF" stroke-width="1.2" stroke-dasharray="2 3" opacity=".8"/>
-     <path d="M-4 112Q20 64 62 70Q84 74 96 112Z" fill="#9ED8C8" stroke="#1E3A5F" stroke-width="1.4" stroke-linejoin="round"/>
-     <g stroke="#1E3A5F" stroke-width="1.4" stroke-linejoin="round">
-       <path d="M66 72V48" stroke-width="3.2" stroke-linecap="round"/>
-       <path d="M59.5 49h13l-2.4 5.5h-8.2z" fill="#FBFEFF"/><path d="M62 42h8v7h-8z" fill="#E8604C"/><path d="M66 42v-7" stroke-linecap="round"/>
-       <path d="M30 82l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M38 82l3.5 -3 3.5 3v7h-7z" fill="#FFB4A8"/><path d="M46 82l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M54 82l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M62 82l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M18 90l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M26 90l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M34 90l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M42 90l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M50 90l3.5 -3 3.5 3v7h-7z" fill="#FFB4A8"/><path d="M58 90l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M66 90l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M74 90l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M14 98l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M22 98l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M30 98l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M38 98l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/><path d="M46 98l3.5 -3 3.5 3v7h-7z" fill="#FFB4A8"/><path d="M54 98l3.5 -3 3.5 3v7h-7z" fill="#E8604C"/><path d="M62 98l3.5 -3 3.5 3v7h-7z" fill="#7FB8D9"/><path d="M70 98l3.5 -3 3.5 3v7h-7z" fill="#5CC5C0"/><path d="M78 98l3.5 -3 3.5 3v7h-7z" fill="#F2B95E"/>
-     </g>
-     <path d="M-6 8L94 32" stroke="#1E3A5F" stroke-width="1.4"/>
-     <path d="M94 30v66M88 31h12M90 42l8 8M90 50l8 -8M90 62l8 8M90 70l8 -8" stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round"/>
-     <g stroke="#1E3A5F" stroke-width="1.5" stroke-linejoin="round">
-       <path d="M14 12.8v6M50 21.4v6"/>
-       <rect x="6" y="18.8" width="17" height="15" rx="4.5" fill="#E8604C"/><rect x="9" y="21.8" width="5" height="4.5" rx="1" fill="#BFE7F5"/><rect x="15.5" y="21.8" width="5" height="4.5" rx="1" fill="#BFE7F5"/>
-       <rect x="42" y="27.4" width="17" height="15" rx="4.5" fill="#F2B95E"/><rect x="45" y="30.4" width="5" height="4.5" rx="1" fill="#BFE7F5"/><rect x="51.5" y="30.4" width="5" height="4.5" rx="1" fill="#BFE7F5"/>
-     </g>
      <rect x="-10" y="116" width="420" height="60" fill="url(#bgSea)"/>
      <path d="M0 122q12 -4 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#FBFEFF" stroke-width="1.6" stroke-linecap="round"/>
      <path d="M10 140q10 -3.5 20 0M90 150q10 -3.5 20 0M180 138q10 -3.5 20 0M260 152q10 -3.5 20 0M340 142q10 -3.5 20 0" stroke="#FBFEFF" stroke-width="1.6" stroke-linecap="round"/>
@@ -258,6 +255,13 @@
        <path d="M6 30l9-14 6 8 4-5 9 11z" fill="#9ED8C8" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
        <path d="M20 3c-4.4 0-8 3.4-8 7.6C12 16 20 23 20 23s8-7 8-12.4C28 6.4 24.4 3 20 3z" fill="#E8604C" stroke="#1E3A5F" stroke-width="2.2" stroke-linejoin="round"/>
        <circle cx="20" cy="10.5" r="3" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/>
+     </symbol>
+     <symbol id="sk-capsule-car" viewBox="0 0 40 30">
+       <path d="M20 2v4" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round"/>
+       <rect x="7" y="6" width="26" height="18" rx="8" fill="#F2B95E" stroke="#1E3A5F" stroke-width="2.2"/>
+       <path d="M7.5 16.5h25" stroke="#E8604C" stroke-width="3"/>
+       <rect x="11.5" y="9" width="17" height="5.5" rx="2.2" fill="#BFE7F5" stroke="#1E3A5F" stroke-width="1.5"/>
+       <circle cx="14" cy="25" r="2.4" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.6"/><circle cx="26" cy="25" r="2.4" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.6"/>
      </symbol>
      <symbol id="sk-nature" viewBox="0 0 40 40">
        <path d="M2 36q4.5-3 9 0t9 0 9 0 9 0" stroke="#1F9E9A" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -462,8 +466,9 @@
          <span id="spotDayHeader" class="text-xs font-black text-akaushi">Day 1</span>
          <span id="spotProgressStep" class="text-xs font-bold text-capybara"></span>
        </div>
-       <div class="relative w-full h-3 bg-paper rounded-full border-2 border-handBorder overflow-hidden mb-3">
-         <div id="topProgressBar" class="h-full bg-matcha transition-all duration-300" style="width: 0%;"></div>
+       <div class="capsule-track mb-3" aria-hidden="true">
+         <div class="capsule-rail"><div id="topProgressBar" class="capsule-fill" style="width: 0%;"></div></div>
+         <svg id="capsuleTrain" class="capsule-train" style="left: 0%;" viewBox="0 0 40 30"><use href="#sk-capsule-car"/></svg>
        </div>
        <div class="flex items-center justify-between gap-2">
          <button id="prevSpotBtn" onclick="stepSpot(-1)" class="hand-pill px-3 py-1.5 bg-white text-ink font-bold text-xs flex items-center gap-1"><i class="fa-solid fa-chevron-left text-[10px]"></i> 上一站</button>
@@ -497,6 +502,13 @@
 
    <!-- TAB 2：航班・入境・退稅 -->
    <section id="tab-travel" class="tab-content space-y-3">
+     <div class="tab-banner" style="background:#DDF1FA" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="bnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6DC"/><stop offset="1" stop-color="#C9EBF3"/></linearGradient></defs>
+       <path d="M40 22a8 8 0 0 1 15-3.5 6 6 0 0 1 10 5h-29a4.5 4.5 0 0 1 4-1.5z" fill="#FBFEFF"/><path d="M250 16a8 8 0 0 1 15-3.5 6 6 0 0 1 10 5h-29a4.5 4.5 0 0 1 4-1.5z" fill="#FBFEFF"/><path d="M300 34a8 8 0 0 1 15-3.5 6 6 0 0 1 10 5h-29a4.5 4.5 0 0 1 4-1.5z" fill="#FBFEFF"/>
+       <circle cx="330" cy="18" r="8" fill="#F2B95E" stroke="#1E3A5F" stroke-width="1.6"/>
+       <rect x="0" y="50" width="360" height="22" fill="url(#bnSea)"/><path d="M0 51 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0" stroke="#FBFEFF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+       <path d="M20 44 Q90 10 170 28" stroke="#1E3A5F" stroke-width="1.6" stroke-dasharray="3 4" fill="none" stroke-linecap="round"/>
+       <use href="#sk-plane" x="164" y="8" width="40" height="40"/><path d="M230 44q3 -3.5 6 0q3 -3.5 6 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 36q2.0999999999999996 -2.4499999999999997 4.199999999999999 0q2.0999999999999996 -2.4499999999999997 4.199999999999999 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     </svg></div>
      <div class="hand-card p-4 bg-paperCard space-y-3">
        <div class="flex justify-between items-center">
          <h2 class="text-sm font-black text-ink flex items-center gap-1.5"><svg class="w-5 h-5"><use href="#sk-plane"/></svg> <span id="flightAirline">航班資訊</span></h2>
@@ -514,6 +526,16 @@
 
    <!-- TAB 3：記帳分帳 -->
    <section id="tab-expense" class="tab-content space-y-3">
+     <div class="tab-banner" style="background:#E6F4FA" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="bnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6DC"/><stop offset="1" stop-color="#C9EBF3"/></linearGradient></defs>
+       <path d="M260 14a8 8 0 0 1 15-3.5 6 6 0 0 1 10 5h-29a4.5 4.5 0 0 1 4-1.5z" fill="#FBFEFF"/>
+       <rect x="0" y="54" width="360" height="18" fill="url(#bnSea)"/><path d="M0 55 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0" stroke="#FBFEFF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+       <path d="M-4 6 L364 38" stroke="#1E3A5F" stroke-width="1.6"/>
+       <g stroke="#1E3A5F" stroke-linejoin="round">
+         <path d="M110 15.6v7M250 27.8v7" stroke-width="1.8"/>
+         <rect x="98" y="22.6" width="24" height="20" rx="6.5" fill="#E8604C" stroke-width="2"/><rect x="102" y="26.6" width="7" height="6" rx="1.4" fill="#BFE7F5" stroke-width="1.3"/><rect x="111" y="26.6" width="7" height="6" rx="1.4" fill="#BFE7F5" stroke-width="1.3"/><path d="M99.5 38h21" stroke="#BFE7F5" stroke-width="3"/>
+         <rect x="238" y="34.8" width="24" height="20" rx="6.5" fill="#1F9E9A" stroke-width="2"/><rect x="242" y="38.8" width="7" height="6" rx="1.4" fill="#BFE7F5" stroke-width="1.3"/><rect x="251" y="38.8" width="7" height="6" rx="1.4" fill="#BFE7F5" stroke-width="1.3"/><path d="M239.5 50h21" stroke="#BFE7F5" stroke-width="3"/>
+       </g><path d="M170 22q3 -3.5 6 0q3 -3.5 6 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 30q2.0999999999999996 -2.4499999999999997 4.199999999999999 0q2.0999999999999996 -2.4499999999999997 4.199999999999999 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     </svg></div>
      <div class="hand-card p-4 bg-paperCard space-y-3">
        <div class="flex justify-between items-start">
          <div>
@@ -583,6 +605,11 @@
 
    <!-- TAB 4：口袋清單 -->
    <section id="tab-pocket" class="tab-content space-y-3">
+     <div class="tab-banner" style="background:#FFF4EC" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="bnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6DC"/><stop offset="1" stop-color="#C9EBF3"/></linearGradient></defs>
+       <path d="M0 0h360v14H0z" fill="#E8604C"/><path d="M18 0h18v14h-18z" fill="#FBFEFF"/><path d="M54 0h18v14h-18z" fill="#FBFEFF"/><path d="M90 0h18v14h-18z" fill="#FBFEFF"/><path d="M126 0h18v14h-18z" fill="#FBFEFF"/><path d="M162 0h18v14h-18z" fill="#FBFEFF"/><path d="M198 0h18v14h-18z" fill="#FBFEFF"/><path d="M234 0h18v14h-18z" fill="#FBFEFF"/><path d="M270 0h18v14h-18z" fill="#FBFEFF"/><path d="M306 0h18v14h-18z" fill="#FBFEFF"/><path d="M342 0h18v14h-18z" fill="#FBFEFF"/><path d="M0 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M18 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M36 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M54 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M72 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M90 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M108 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M126 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M144 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M162 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M180 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M198 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M216 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M234 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M252 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M270 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M288 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M306 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M324 14a9 6 0 0 0 18 0" fill="#E8604C" stroke="#1E3A5F" stroke-width="1.4"/><path d="M342 14a9 6 0 0 0 18 0" fill="#FBFEFF" stroke="#1E3A5F" stroke-width="1.4"/><path d="M0 14h360" stroke="#1E3A5F" stroke-width="1.6"/>
+       <rect x="0" y="56" width="360" height="16" fill="#E9C99A"/><path d="M0 56h360" stroke="#1E3A5F" stroke-width="2"/>
+       <use href="#sk-eomuk" x="40" y="24" width="34" height="34"/><use href="#sk-hotteok" x="110" y="24" width="34" height="34"/><use href="#sk-gukbap" x="180" y="24" width="34" height="34"/><use href="#sk-fish" x="250" y="24" width="34" height="34"/>
+     </svg></div>
      <div class="hand-card p-3 bg-paperCard space-y-2.5">
        <div class="flex justify-between items-center">
          <h2 class="text-sm font-black text-ink flex items-center gap-1.5"><svg class="w-6 h-6"><use href="#sk-food"/></svg> 口袋清單</h2>
@@ -616,6 +643,16 @@
 
    <!-- TAB 5：成員・留言 -->
    <section id="tab-vault" class="tab-content space-y-3">
+     <div class="tab-banner" style="background:#E1F5F3" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="bnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6DC"/><stop offset="1" stop-color="#C9EBF3"/></linearGradient></defs>
+       <path d="M60 16a8 8 0 0 1 15-3.5 6 6 0 0 1 10 5h-29a4.5 4.5 0 0 1 4-1.5z" fill="#FBFEFF"/><path d="M200 24a8 8 0 0 1 15-3.5 6 6 0 0 1 10 5h-29a4.5 4.5 0 0 1 4-1.5z" fill="#FBFEFF"/>
+       <rect x="0" y="48" width="360" height="24" fill="url(#bnSea)"/><path d="M0 49 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0 q10 -4 20 0" stroke="#FBFEFF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+       <g stroke="#1E3A5F" stroke-width="1.8" stroke-linejoin="round">
+         <path d="M286 50l3-30h12l3 30z" fill="#FBFEFF"/><path d="M287.6 34h14.8M288.4 26h13.2" stroke="#E8604C" stroke-width="3.4"/>
+         <rect x="287" y="12" width="16" height="8" rx="1.5" fill="#F2B95E"/><path d="M285 12h20M295 12V7" stroke-linecap="round"/>
+         <path d="M270 52h42" stroke-linecap="round"/>
+         <path d="M60 58h40l-6 8H66z" fill="#FBFEFF"/><path d="M80 58V38l14 14H80" fill="#FFB4A8"/>
+       </g><path d="M150 30q3 -3.5 6 0q3 -3.5 6 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 22q2.4000000000000004 -2.8000000000000003 4.800000000000001 0q2.4000000000000004 -2.8000000000000003 4.800000000000001 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 36q1.7999999999999998 -2.1 3.5999999999999996 0q1.7999999999999998 -2.1 3.5999999999999996 0" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     </svg></div>
      <div class="hand-card p-4 bg-paperCard space-y-3">
        <div class="flex items-center gap-2.5 border-b-2 border-dashed border-capybara/20 pb-2">
          <div class="w-10 h-10 rounded-full border-2 border-handBorder bg-gold/20 flex items-center justify-center text-ink"><i class="fa-solid fa-note-sticky"></i></div>
@@ -1314,7 +1351,9 @@
      $('spotDayHeader').textContent = dayLabel(currentDayIndex);
      $('spotProgressStep').textContent = total ? `進度 ${idx + 1} / ${total} 站` : '尚無行程';
      $('currentSpotTitle').textContent = spot?.name ?? '—';
-     $('topProgressBar').style.width = total ? `${((idx + 1) / total) * 100}%` : '0%';
+     const pct = total ? ((idx + 1) / total) * 100 : 0;
+    $('topProgressBar').style.width = `${pct}%`;
+    $('capsuleTrain').style.left = `${pct}%`;
      $('prevSpotBtn').className = `${base} bg-white text-ink ${idx === 0 ? 'opacity-50 cursor-not-allowed' : ''}`;
      $('nextSpotBtn').className = idx >= total - 1 ? `${base} bg-white text-ink opacity-50 cursor-not-allowed` : `${base} bg-akaushi text-white`;
 
