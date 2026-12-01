@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 分鐘上手｜旅行共用 App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #FAF6F0; --card: #FFFDF9; --ink: #4A3E3D; --sub: #8C6D58; --red: #D97757; --green: #6B7C59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Zen Maru Gothic", sans-serif;
+    background-image: radial-gradient(#D6CABE 1.2px, transparent 1.2px); background-size: 18px 18px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; font-weight: 900; margin: 0 0 4px; }
+  .lead { color: var(--sub); font-weight: 700; font-size: 14px; margin: 0 0 20px; line-height: 1.6; }
+  .step { background: var(--card); border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 3px 3.5px 0 var(--ink); padding: 16px; margin-bottom: 18px; }
+  .step h2 { font-size: 17px; font-weight: 900; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .step p, .step li { font-size: 14px; font-weight: 700; color: var(--sub); line-height: 1.7; margin: 0; }
+  .step ul { padding-left: 20px; margin: 4px 0 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+  .shots img { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 14px; background: #fff; display: block; }
+  .back { display: inline-block; margin-top: 8px; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); background: var(--red); color: #fff; font-weight: 900; text-decoration: none; }
+  b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2 分鐘上手</h1>
+  <p class="lead">一個人建立旅程、把連結傳給旅伴，大家打開就是同一份行程、帳本和口袋清單。</p>
+
+  <section class="step">
+    <h2><span class="num">1</span>建立旅程</h2>
+    <p>按「建立新旅程」，選目的地、出發日、天數，輸入旅伴名字。選<b>釜山</b>會自動帶入推薦清單、退稅和刷卡攻略；選「其他城市」也能用，天氣會自動抓。</p>
+    <div class="shots"><img src="1-create.png" alt="建立旅程畫面" loading="lazy"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>分享給旅伴</h2>
+    <p>點標題下方的「<b>分享連結</b>」傳到群組，旅伴點開就加入。之後右上「旅程」可以改日期、天數、航班。</p>
+    <div class="shots"><img src="7-share.png" alt="旅程設定與分享" loading="lazy"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>排行程</h2>
+    <ul>
+      <li>「行程」頁按「＋新增」，填時間和地點，會自動依時間排序。</li>
+      <li>「口袋清單」先收藏想去的店（♥），決定了按「<b>排進行程</b>」選哪一天。</li>
+      <li>「地圖」按鈕在韓國會開 Naver Map（Google 地圖在韓國不能導航）。</li>
+    </ul>
+    <div class="shots"><img src="2-itinerary.png" alt="行程頁" loading="lazy"><img src="3-pocket.png" alt="口袋清單" loading="lazy"><img src="3b-plan.png" alt="排進行程" loading="lazy"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">4</span>記帳・自動分帳</h2>
+    <ul>
+      <li>每筆選<b>韓元或台幣</b>、誰付的、誰要分攤（可以只勾部分人）。</li>
+      <li>「分帳結算」直接算好<b>誰該給誰多少台幣</b>，轉帳次數最少。</li>
+      <li>匯率可以按「抓最新匯率」更新。</li>
+    </ul>
+    <div class="shots"><img src="4-expense.png" alt="記帳" loading="lazy"><img src="4b-settle.png" alt="分帳結算" loading="lazy"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">5</span>航班・入境・退稅</h2>
+    <p>航班資訊、入境須知、退稅方式和金海機場退稅位置都在這頁；出境前用檢查清單一項一項勾。</p>
+    <div class="shots"><img src="5-travel.png" alt="航班退稅" loading="lazy"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">6</span>留言板・證件</h2>
+    <p>集合時間、提醒事項貼在留言板，重要的可以置頂；每個人的護照資料和入境卡截圖存在證件庫，沒網路也看得到。</p>
+    <div class="shots"><img src="6-vault.png" alt="留言板" loading="lazy"></div>
+  </section>
+
+  <a class="back" href="../">開始使用 →</a>
+</main>
+</body>
+</html>
